@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Remote Battleship</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>🚢 Remote Battleship</h1>
+
+    <section id="login">
+      <h2>Enter your name</h2>
+      <input id="nameInput" placeholder="Your name">
+      <button onclick="joinApp()">Start</button>
+    </section>
+
+    <section id="lobby" class="hidden">
+      <h2 id="welcome"></h2>
+      <p id="stats"></p>
+
+      <div class="panel">
+        <h3>Create Game</h3>
+        <label>Grid size</label>
+        <input id="gridSize" type="number" value="10" min="6" max="15">
+
+        <label>Ships</label>
+        <input id="shipsInput" value="5,4,3,3,2">
+        <small>Example: 5,4,3,3,2</small>
+
+        <button onclick="createSession()">Create Session</button>
+      </div>
+
+      <div class="panel">
+        <h3>Available Sessions</h3>
+        <div id="sessions"></div>
+      </div>
+    </section>
+
+    <section id="game" class="hidden">
+      <h2 id="gameTitle"></h2>
+      <p id="status"></p>
+
+      <div id="placementControls">
+        <button onclick="rotateShip()">Rotate Ship</button>
+        <button onclick="submitShips()">Ready</button>
+      </div>
+
+      <div class="boards">
+        <div>
+          <h3>Your Fleet</h3>
+          <div id="myBoard" class="board"></div>
+        </div>
+
+        <div>
+          <h3>Enemy Waters</h3>
+          <div id="enemyBoard" class="board"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #102542, #1b998b);
+  color: white;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 42px;
+}
+
+.hidden {
+  display: none;
+}
+
+input, button {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  margin: 6px 0;
+}
+
+button {
+  cursor: pointer;
+  background: #ffcf56;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #ffd978;
+}
+
+.panel {
+  background: rgba(255,255,255,0.12);
+  padding: 18px;
+  border-radius: 18px;
+  margin: 16px 0;
+}
+
+.session {
+  background: rgba(255,255,255,0.18);
+  padding: 12px;
+  border-radius: 12px;
+  margin: 8px 0;
+}
+
+.boards {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.board {
+  display: grid;
+  gap: 3px;
+  background: rgba(255,255,255,0.15);
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.cell {
+  width: 34px;
+  height: 34px;
+  background: #75c9c8;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cell:hover {
+  filter: brightness(1.2);
+}
+
+.ship {
+  background: #f46036;
+}
+
+.hit {
+  background: #d7263d;
+}
+
+.miss {
+  background: #eeeeee;
+  color: #222;
+}
+
+.disabled {
+  pointer-events: none;
+  opacity: 0.7;
+}
